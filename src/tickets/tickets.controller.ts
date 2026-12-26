@@ -1,6 +1,7 @@
-import { Body, Controller, Get, NotFoundException, Param, ParseIntPipe, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, NotFoundException, Param, ParseIntPipe, Patch, Post } from '@nestjs/common';
 import { Ticket, TicketsService } from './tickets.service';
 import { CreateTicketDto } from './dto/create-ticket.dto';
+import { UpdateTicketDto } from './dto/update-ticket.dto';
 
 @Controller('tickets')
 export class TicketsController {
@@ -27,4 +28,17 @@ export class TicketsController {
   create(@Body() body: CreateTicketDto){
     return this.ticketsService.create(body)
   }
+
+
+  @Patch(':id')
+  update(@Param('id', ParseIntPipe) id: number, @Body() body: UpdateTicketDto){
+    return this.ticketsService.update(id, body)
+  }
+
+
+  @Delete(':id')
+  remove(@Param('id', ParseIntPipe) id: number){
+    return this.ticketsService.remove(id);
+  }
+  
 }

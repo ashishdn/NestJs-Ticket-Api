@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { CreateTicketDto } from './dto/create-ticket.dto';
+import { UpdateTicketDto } from './dto/update-ticket.dto';
 
 export type TicketStatus = 'OPEN' | 'IN_PROGRESS' | 'CLOSED';
 
@@ -33,24 +34,52 @@ export class TicketsService {
     },
   ];
 
+  private nextId = 4;
+  
+
   findAll(): Ticket[] {
     return this.tickets;
   }
 
   findOne(id: number){
+    const ticket = this.tickets.find(ticket => ticket.id === id);
+
+    if(!ticket){
+      throw new Error(`Ticket with ID ${id} not found`);
+    }
     // console.log('Controller theke asha id:', id);
-    return this.tickets.find(ticket => ticket.id === id);
+    return ticket;
   }
 
 
   create(data: CreateTicketDto){
     const newTicket: Ticket = {
-      id: this.tickets.length + 1,
+      id: this.nextId++,
       title: data.title,
       description: data.description,
       status: 'OPEN',
     };
     this.tickets.push(newTicket);
     return newTicket;
+  }
+
+
+  update(id:number, data: UpdateTicketDto){
+    const ticket = this.findOne(id);
+
+    ticket.title = data.title ?? ticket.title;
+    ticket.description = data.description ?? ticket.description;
+    ticket.status = data.status ?? ticket.status;
+    
+    return ticket;
+  }
+
+
+  remove(id: number){
+    const ticket = this.findOne(id);
+    const index  = this.tickets.indexOf(ticket);
+
+    this.tickets.splice(index, 1);
+    return ticket;
   }
 }
