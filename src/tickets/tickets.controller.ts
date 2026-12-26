@@ -1,15 +1,16 @@
-import { Body, Controller, Delete, Get, NotFoundException, Param, ParseIntPipe, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, NotFoundException, Param, ParseIntPipe, Patch, Post, Query } from '@nestjs/common';
 import { Ticket, TicketsService } from './tickets.service';
 import { CreateTicketDto } from './dto/create-ticket.dto';
 import { UpdateTicketDto } from './dto/update-ticket.dto';
+import { QueryTicketDto } from './dto/query-ticket.dto';
 
 @Controller('tickets')
 export class TicketsController {
   constructor(private readonly ticketsService: TicketsService) {}
 
   @Get()
-  findAll(): Ticket[] {
-    return this.ticketsService.findAll();
+  findAll(@Query() query: QueryTicketDto){
+    return this.ticketsService.findAll(query);
   }
 
   @Get(':id')
@@ -38,7 +39,7 @@ export class TicketsController {
 
   @Delete(':id')
   remove(@Param('id', ParseIntPipe) id: number){
-    return this.ticketsService.remove(id);
+    return this.ticketsService.remove(id)
   }
   
 }
