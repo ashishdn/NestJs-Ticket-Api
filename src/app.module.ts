@@ -4,9 +4,11 @@ import { AppService } from './app.service';
 import { TicketsModule } from './tickets/tickets.module';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
+import { PrismaModule } from './prisma/prisma.module';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
-  imports: [TicketsModule, UsersModule, AuthModule],
+  imports: [ConfigModule.forRoot({ isGlobal: true }),TicketsModule, UsersModule, AuthModule, PrismaModule],
   controllers: [AppController],
   providers: [AppService],
 })
