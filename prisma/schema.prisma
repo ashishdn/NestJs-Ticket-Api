@@ -27,6 +27,7 @@ model Ticket {
   status      TicketStatus @default(OPEN)
   createdBy   Int
   creator     User         @relation(fields: [createdBy], references: [id])
+  comments Comment[]
 }
 
 
@@ -43,4 +44,15 @@ model User {
   password String
   role     Role   @default(USER)
   tickets  Ticket[]
+  comments Comment[]
+}
+
+
+model Comment {
+  id       Int    @id @default(autoincrement())
+  message  String
+  ticketId Int
+  authorId Int
+  ticket   Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  author   User   @relation(fields: [authorId], references: [id])
 }
