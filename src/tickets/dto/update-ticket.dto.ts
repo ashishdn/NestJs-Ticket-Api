@@ -1,4 +1,4 @@
-import { PartialType } from "@nestjs/mapped-types";
+import { PartialType } from "@nestjs/swagger";
 import { CreateTicketDto } from "./create-ticket.dto";
 import { IsIn, IsOptional } from "class-validator";
 

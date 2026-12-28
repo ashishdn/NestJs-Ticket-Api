@@ -4,6 +4,7 @@ import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import type { AuthRequest } from './guards/jwt-auth.guard';
+import { ApiBearerAuth } from '@nestjs/swagger';
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
@@ -20,7 +21,8 @@ export class AuthController {
   }
 
 
-  @Get('me')
+@Get('me')
+@ApiBearerAuth()                          // শুধু এটা নতুন
 @UseGuards(JwtAuthGuard)
 me(@Req() request: AuthRequest) {
   return request.user;

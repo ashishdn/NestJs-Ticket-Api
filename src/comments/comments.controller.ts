@@ -3,7 +3,11 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import type { AuthRequest } from '../auth/guards/jwt-auth.guard';
 import { CommentsService } from './comments.service';
 import { CreateCommentDto } from './dto/create-comment.dto';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
+@Controller('tickets/:ticketId/comments')
+@UseGuards(JwtAuthGuard)
+@ApiBearerAuth()                          // শুধু এটা নতুন
 @Controller('tickets/:ticketId/comments')
 @UseGuards(JwtAuthGuard)
 export class CommentsController {
